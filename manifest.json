@@ -1,7 +1,7 @@
 {
  "format": 1,
  "name": "Lofty PFD",
- "version": "0.1.5",
+ "version": "0.1.6",
  "repository": "LoftedAero/loftypfd",
  "files": "https://raw.githubusercontent.com/LoftedAero/loftypfd/v{version}/{from}",
  "radios": {
@@ -44,8 +44,8 @@
     {
      "from": "src/core/callouts.lua",
      "to": "WIDGETS/LoftyPFD/core/callouts.lua",
-     "size": 13400,
-     "sha256": "51a212cab139cd1a8cd6673e6c93c26283e42b97038a9c8c25b06e356ef180ed"
+     "size": 13763,
+     "sha256": "bb67dbe9c808a06b8eb8ff2cc8b66ab36b6a0b6e90a97abe36818d1977f63273"
     },
     {
      "from": "src/core/capture.lua",
@@ -110,8 +110,8 @@
     {
      "from": "src/core/menu.lua",
      "to": "WIDGETS/LoftyPFD/core/menu.lua",
-     "size": 21465,
-     "sha256": "04357df1cfa5c2db1cb00ca94a4a516acc7ad8c312d41f82291d4e8277019f41"
+     "size": 21470,
+     "sha256": "0f0e48ac70ba444982430d50779e4d44b90fd6d818b95d97aa0142d2ec08c0da"
     },
     {
      "from": "src/core/modes.lua",
@@ -146,8 +146,8 @@
     {
      "from": "src/core/phrases.lua",
      "to": "WIDGETS/LoftyPFD/core/phrases.lua",
-     "size": 3393,
-     "sha256": "fefe6ecb0503046b41f604be64f077b5682ddef77cd077a852bb920ba4c19195"
+     "size": 3477,
+     "sha256": "582970f15373da97ffa7cc52f2aaf2dd6993b133aad9b8a9c46f5dd6113eb6f6"
     },
     {
      "from": "src/core/replay.lua",
@@ -358,6 +358,18 @@
      "to": "SOUNDS/en/lofty/hard-landing.wav",
      "size": 41024,
      "sha256": "39de47cc4224bbe79e82cf592cbfe2f8af3eb95968d1c063ad654f0ba4b8e68c"
+    },
+    {
+     "from": "src/audio/en/launch-complete.wav",
+     "to": "SOUNDS/en/lofty/launch-complete.wav",
+     "size": 29200,
+     "sha256": "db506c774f9a259477708cc5c743a125ad885311633dfb218dbef0bb04deec27"
+    },
+    {
+     "from": "src/audio/en/launch-timeout.wav",
+     "to": "SOUNDS/en/lofty/launch-timeout.wav",
+     "size": 32214,
+     "sha256": "7d159f875f457eec446018cb59869bcfe334c67e5064d50a3cb0285315999a6b"
     },
     {
      "from": "src/audio/en/mission-complete.wav",
@@ -724,8 +736,8 @@
     {
      "from": "src/core/callouts.lua",
      "to": "scripts/loftypfd/core/callouts.lua",
-     "size": 13400,
-     "sha256": "51a212cab139cd1a8cd6673e6c93c26283e42b97038a9c8c25b06e356ef180ed"
+     "size": 13763,
+     "sha256": "bb67dbe9c808a06b8eb8ff2cc8b66ab36b6a0b6e90a97abe36818d1977f63273"
     },
     {
      "from": "src/core/capture.lua",
@@ -790,8 +802,8 @@
     {
      "from": "src/core/menu.lua",
      "to": "scripts/loftypfd/core/menu.lua",
-     "size": 21465,
-     "sha256": "04357df1cfa5c2db1cb00ca94a4a516acc7ad8c312d41f82291d4e8277019f41"
+     "size": 21470,
+     "sha256": "0f0e48ac70ba444982430d50779e4d44b90fd6d818b95d97aa0142d2ec08c0da"
     },
     {
      "from": "src/core/modes.lua",
@@ -826,8 +838,8 @@
     {
      "from": "src/core/phrases.lua",
      "to": "scripts/loftypfd/core/phrases.lua",
-     "size": 3393,
-     "sha256": "fefe6ecb0503046b41f604be64f077b5682ddef77cd077a852bb920ba4c19195"
+     "size": 3477,
+     "sha256": "582970f15373da97ffa7cc52f2aaf2dd6993b133aad9b8a9c46f5dd6113eb6f6"
     },
     {
      "from": "src/core/replay.lua",
@@ -1038,6 +1050,18 @@
      "to": "scripts/loftypfd/audio/en/hard-landing.wav",
      "size": 41024,
      "sha256": "39de47cc4224bbe79e82cf592cbfe2f8af3eb95968d1c063ad654f0ba4b8e68c"
+    },
+    {
+     "from": "src/audio/en/launch-complete.wav",
+     "to": "scripts/loftypfd/audio/en/launch-complete.wav",
+     "size": 29200,
+     "sha256": "db506c774f9a259477708cc5c743a125ad885311633dfb218dbef0bb04deec27"
+    },
+    {
+     "from": "src/audio/en/launch-timeout.wav",
+     "to": "scripts/loftypfd/audio/en/launch-timeout.wav",
+     "size": 32214,
+     "sha256": "7d159f875f457eec446018cb59869bcfe334c67e5064d50a3cb0285315999a6b"
     },
     {
      "from": "src/audio/en/mission-complete.wav",

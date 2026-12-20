@@ -54,6 +54,7 @@ M.ROWS = {
   ["sev-err"] = { "warn", "voice" },
   ["sev-warn"] = { "info", "beep", "warn" },
   autotune = { "info", "voice" },
+  launch = { "warn", "voice" },
 }
 
 -- What the pilot chose (core/options.lua): everything, alerts only, or off.
@@ -157,6 +158,12 @@ local function message(self, msg, now, out)
     return emit(out, "gps-glitch", { "gps-glitch" })
   elseif find(l, "mission complete") then
     return emit(out, "mission-done", { "mission-complete" })
+  -- StabRX's TAKEOFF launch, in Eric's words. "StabRX: flying, no launch"
+  -- only means TAKEOFF was chosen in the air, and stays quiet.
+  elseif l == "stabrx: launch" then
+    return emit(out, "launch", { "launch-complete" })
+  elseif find(l, "^stabrx: no launch seen") then
+    return emit(out, "launch", { "launch-timeout" })
   elseif find(l, "^land %a+ started") or find(l, "^takeoff complete") then
     return
   elseif find(l, "^transition") then

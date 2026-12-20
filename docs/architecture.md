@@ -169,7 +169,8 @@ hidden), name, then a value whose layout depends on the type. Long entries span 
 - A write (0x2D) is always followed by a read of the same entry, which is what the screen
   shows: devices differ in whether and how they echo a write.
 - A folder's entries are read again each time it opens, shown as they were meanwhile: a
-  write can change entries elsewhere (the gyro's Wing type sets four channels' functions).
+  write can change entries elsewhere (the gyro's Apply template sets four channels'
+  functions).
 - A command entry carries a status and a line of text. The client writes start (1), confirm
   (4) or cancel (5); while the status is progress (2) it writes poll (6) at the interval the
   entry asks for, in tens of milliseconds. Confirmation-needed (3) waits for the pilot. The
@@ -222,10 +223,13 @@ serves the same menu, which is what `tests/sitl_test.py` drives. Releases are ta
 `StabRX-<date>` on LoftedAero/ardupilot.
 
 - **Menu version** is the hidden info entry last in Tools, which says which layout a board
-  serves; Gyro Setup is to key its screens on it and on folder paths, never on ids. "2" is
+  serves; Gyro Setup is to key its screens on it and on folder paths, never on ids, and to
+  serve layout 7 and later only (Eric's choice: boards are updated). "2" is
   the builds of 2026-11-13 and 2026-11-14: the second already had a "7 Speeds" folder and a
   yaw gain, so no gain, yaw or speed entry is relied on for "2". "3" is 2026-11-14b on, "4"
-  StabRX-2026-11-19 on.
+  StabRX-2026-11-19 on (StabRX-4.7-2026-12-12, on the ArduPilot 4.7 base, too). "5" is
+  StabRX-master of 2026-12-12, "6" of 2026-12-14 (never released), and "7" StabRX-master
+  and StabRX-4.7 of 2026-12-19, which the B-21 flies; none of them has a release tag yet.
 - **Layout 4:** 109 entries (90 settings, 19 folders). The top level is Status, 1 Sensors,
   2 Radio, 3 Flight modes, 4 Outputs, 5 Failsafe, 6 Tuning and Tools (ids 1, 2, 8, 20, 25,
   76, 80, 106 in SITL). 1 Sensors (layout 3's "1 Calibration") holds Orientation, Detect
@@ -235,6 +239,36 @@ serves the same menu, which is what `tests/sitl_test.py` drives. Releases are ta
   limits and the autotune level, then four folders: Speeds (cruise, min, max), Roll gains
   and Pitch gains (FF, P, I, D, the ACRO rate), Yaw gains (yaw damper, rudder mix). Layout 3
   had 108 entries, with "1 Calibration" (ids 1, 2, 7, 19, 24, 75, 79, 105).
+- **Layout 5:** 115 entries (95 settings, 20 folders). 2 Radio adds "Flap channel"
+  (RCn_OPTION 208) and its command "Learn flap ch" after Gain knob, so the folder shows six
+  Learn buttons. The output functions add DSpoil L out, R out, L in and R in
+  (SERVOn_FUNCTION 16, 17, 86, 87). 6 Tuning adds a fifth folder, DSpoilers: Yaw
+  (DSPOILR_RUD_RATE, -100 to 100%), Crow outer and Crow inner (DSPOILER_CROW_W1 and W2, 0 to
+  100%), which change armed as the other numbers there do. Top-level ids 1, 2, 8, 22, 27,
+  78, 82, 112 in SITL.
+- **Layout 7:** 124 entries (103 settings, 21 folders). 2 Radio ends with "Takeoff switch"
+  (RCn_OPTION 77) and "Learn takeoff sw", seven Learn buttons in all (RTL's two hidden
+  without a GPS). The flight mode positions offer TAKEOFF (13) after AUTOTUNE. 4 Outputs
+  holds Apply template ("Wing type" until layout 6), Copy stick trims, a folder "Output
+  options" with "Mixing gain" (MIXING_GAIN, 0.5 to 1.2 in steps of 0.05) and "Mixing offset"
+  (MIXING_OFFSET, -100 to 100% in steps of 5), then Channel 1 to 8; every output entry is
+  refused armed. 6 Tuning has "Autotune axes" (AUTOTUNE_AXES) after Autotune level: a
+  selection of Roll+Pitch (3) or Roll+Pitch+Yaw (7), with any other mask shown as an extra
+  "Other". It is refused armed, since the yaw damper's tune reads it while autotune runs.
+  Roll gains, Pitch gains and Yaw gains end with "Roll expo", "Pitch expo" and "Yaw expo"
+  (MAN_EXPO_ROLL, PITCH and RUDDER, 0 to 100% in steps of 5), which act in MANUAL and ACRO
+  only and change armed. Layout 6 had the mixing entries straight in 4 Outputs, and no
+  takeoff switch or TAKEOFF. In SITL: top level 1, 2, 8, 24, 29, 83, 87, 121; Takeoff
+  switch 22, Output options 32, Channel 1 to 8 at 35 to 77 in steps of 6; Autotune axes
+  94, Speeds 95, Roll gains 99, Pitch gains 106, Yaw gains 113, DSpoilers 117, the expos
+  105, 112 and 116; Menu version 124.
+- **TAKEOFF without a GPS position** is a launch mode for a hand launch or a catapult: FBWA
+  with the pilot's throttle, stick center holding the climb pitch (`TKOFF_LVL_PITCH`) until
+  the mode is left, launch gains until the throw. Its texts: "StabRX: launch" at the throw,
+  "StabRX: no launch seen" (warning) after 10 s of throttle with no throw, and
+  "StabRX: flying, no launch" where it is selected already airborne. The first two are said
+  as "Launch complete" and "Launch timeout" (Eric's words), at warning priority so "Alerts
+  only" keeps them; the third only says where TAKEOFF was chosen, and is quiet.
 - **It restarts itself** 1.5 s after "Calibrate accel" reports "Done, restarting" (which
   waits for OK) and after the GPS setting changes (its read-back first, then
   "StabRX: GPS on, restarting"). Nothing in the client is special to it: a request goes
@@ -243,8 +277,10 @@ serves the same menu, which is what `tests/sitl_test.py` drives. Releases are ta
 - **A learn on a channel in use asks** "Ch8 is the Gain knob. Replace?"; OK moves the
   channel at the save ("Arm switch: Ch8 (was Gain knob)"), and a cancel leaves both as
   they were. A channel chosen in a setting's own row is still refused while in use.
-- **Autotune** tunes roll, pitch and yaw ("Autotuning roll pitch yaw", then "Yaw: Finished"),
-  and the yaw result becomes the yaw damper ("StabRX: yaw damper 0.050").
+- **Autotune** tunes the axes Autotune axes names (layout 6 on; roll, pitch and yaw before):
+  Roll+Pitch for the B-21 and other wings with no fin. With yaw it says "Autotuning roll
+  pitch yaw", then "Yaw: Finished", and the yaw result becomes the yaw damper
+  ("StabRX: yaw damper 0.050").
 - **Decimals:** at most 3, since the ExpressLRS script caps a float's precision at 3 but
   still divides by 10^3. The client shows as many as the entry says.
 - **Telemetry:** the Kakute and Lucid defaults set RC_OPTIONS 4192 (bit 12, the disarmed
@@ -253,7 +289,8 @@ serves the same menu, which is what `tests/sitl_test.py` drives. Releases are ta
   before the first only (`tests/lib/fakegyro.lua` splits the same way, and the stock way
   with `oldChunks`).
 - **Armed,** it refuses every write except the numbers in "6 Tuning" other than its speeds
-  (with a GPS a new cruise speed rescales every gain); the read-back shows the value
+  (with a GPS a new cruise speed rescales every gain; Autotune axes is a selection, so it is
+  refused); the read-back shows the value
   unchanged, with "StabRX: disarm to change <entry>". Commands answer "Disarm first",
   except Check mode switch. The model does not arm while a command dialog is open.
 - **The speeds stay ordered:** min < cruise < max, and the read-back is the value kept,
@@ -436,7 +473,9 @@ vibrate. A row that is off is not built at all, since the one setting cannot tur
   for "by"; "Fly-bye-wire" is one word with each syllable full (Eric's pick of eight).
   Before the letter it linked an R ("wire-ray"), so FBWA is "Fly-bye-wire, eigh, mode", the
   commas setting the letter apart (Eric's pick of eight, 2026-11-19; the clip is the one he
-  heard). Numbers are the radio's own (`playNumber`), in its language. A message
+  heard). "Timeout" lost its last t and sounded like "timer", so Piper gets "time-out"
+  (Eric's pick of six, 2026-12-20; the clip is the one he heard). Numbers are the radio's
+  own (`playNumber`), in its language. A message
   from the aircraft is spoken only where a clip says it, else it gets its row's tone.
   `tools/test.py` fails when a phrase has no clip or its clip says other words.
 - **Plain CRSF carries no messages, fix type or failsafe flags,** so over it only the mode,

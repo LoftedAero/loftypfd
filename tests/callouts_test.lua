@@ -141,6 +141,16 @@ T.case("messages: clips where there are, tones by severity, repeats quiet", func
   T.eq(say("Transition done", 6, 73), "transition=transition-done", "a transition")
   T.eq(say("Crash detected", 0, 74), "sev-crit=crash", "a crash")
   T.eq(say("Mission complete", 6, 75), "mission-done=mission-complete", "mission complete")
+  T.eq(say("StabRX: launch", 6, 91), "launch=launch-complete", "StabRX saw the throw")
+  T.eq(say("StabRX: no launch seen", 4, 92), "launch=launch-timeout", "and saw none")
+  T.eq(say("StabRX: flying, no launch", 6, 93), "", "TAKEOFF chosen in the air is quiet")
+end)
+
+T.case("the launch is said with alerts only", function()
+  local w, s = callouts.new(), plane()
+  run(w, s, 0, 4, "alerts")
+  vehicle.addMessage(s, "StabRX: launch", 6, 5)
+  T.eq(ids(run(w, s, 5, 0.2, "alerts")), "launch=launch-complete", "a warning row")
 end)
 
 T.case("alerts only and off", function()
@@ -233,7 +243,7 @@ T.case("every clip has a name EdgeTX can play and words", function()
     "gps-fix", "gps-lost", "gps-glitch", "failsafe", "failsafe-radio", "failsafe-gcs", "failsafe-throttle",
     "failsafe-cleared", "fence-breached", "mission-complete", "transition-done", "transition-failed",
     "autotune-started", "autotune-success", "autotune-failed", "tune-roll-done", "tune-pitch-done", "tune-yaw-done", "crash",
-    "hard-landing", "bad-gps-health" }) do
+    "hard-landing", "bad-gps-health", "launch-complete", "launch-timeout" }) do
     T.ok(all[name], name .. " has a clip")
   end
 end)

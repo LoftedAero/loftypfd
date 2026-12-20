@@ -244,7 +244,7 @@ local function activate(self, p, row)
   if e.type == F.folder then
     self.stack[#self.stack + 1] = { kind = "folder", address = p.address, folder = e.id, title = e.name, focus = 1, scroll = 0 }
     -- Read now, and again on each opening, shown as they were meanwhile: a
-    -- write elsewhere can change them (the gyro's Wing type sets four
+    -- write elsewhere can change them (the gyro's Apply template sets four
     -- channels' functions).
     self.client:open(p.address, e.id)
   elseif e.type == F.command then

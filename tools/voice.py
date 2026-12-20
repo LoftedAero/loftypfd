@@ -54,8 +54,11 @@ PIPER_VOICES = {
 # three words sounded robotic, and run together it guesses "bih" for "by";
 # "fly-bye-wire" is one word with each syllable full (Eric's pick of eight).
 # Before the letter A it linked an R ("wire-ray"); commas set the letter
-# apart (Eric's pick of eight, 2026-11-19).
+# apart (Eric's pick of eight, 2026-11-19). "Timeout" as one word lost its
+# last t and sounded like "timer"; the hyphen keeps it (Eric's pick of six,
+# 2026-12-20).
 PIPER_RESPELL = [
+    (re.compile(r"\btimeout\b"), "time-out"),
     (re.compile(r"\bFly by wire A\b"), "Fly-bye-wire, eigh,"),
     (re.compile(r"\bA\b"), "eh"),
     (re.compile(r"\bFly by wire\b"), "Fly-bye-wire"),

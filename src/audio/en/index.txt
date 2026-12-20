@@ -26,6 +26,8 @@ gps-fix|piper:en_GB-cori-medium+4f53cda1|G P S 3D fix
 gps-glitch|piper:en_GB-cori-medium+4f53cda1|G P S glitch
 gps-lost|piper:en_GB-cori-medium+4f53cda1|G P S fix lost
 hard-landing|piper:en_GB-cori-medium+4f53cda1|Hard landing detected
+launch-complete|piper:en_GB-cori-medium+4f53cda1|Launch complete
+launch-timeout|piper:en_GB-cori-medium+d83c3e49|Launch timeout
 mission-complete|piper:en_GB-cori-medium+4f53cda1|Mission complete
 mode-acro|piper:en_GB-cori-medium+4f53cda1|Acro mode
 mode-althold|piper:en_GB-cori-medium+4f53cda1|Altitude hold mode

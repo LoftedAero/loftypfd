@@ -161,7 +161,7 @@ def device_menu(sitl, radio):
     opened(sitl, radio, tools["id"])
     version = next((e for e in client.devices[FC]["entries"].values() if e["name"] == "Menu version"), None)
     check("Tools holds the hidden menu version", version is not None and version["hidden"]
-          and version["parent"] == tools["id"] and version["value"] == "4", version and version["value"])
+          and version["parent"] == tools["id"] and version["value"] == "7", version and version["value"])
 
     cmd = find(sitl, radio, "3 Flight modes", "Check mode switch")
     radio.call("command", FC, cmd["id"], 1)
@@ -297,7 +297,8 @@ def browser(sitl, radio, client):
     pump(3)
     shown = ui.screen(app).split("|")
     check("each channel's Learn command shares its row",
-          shown.count("Learn") == 5 and "Arm switch" in shown and "Learn sticks" in shown
+          shown.count("Learn") == 7 and "Arm switch" in shown and "Flap channel" in shown
+          and "Takeoff switch" in shown and "Learn sticks" in shown
           and not any(t.startswith("Learn ") and t != "Learn sticks" for t in shown), shown)
     ui.learn(app, "Arm switch")
     pump(1)
@@ -307,23 +308,23 @@ def browser(sitl, radio, client):
     pump(1)
     check("and Back cancels it", app.dialog is None, app.dialog)
 
-    # Wing type sets channels 1-4 as it is written; the channel's folder,
+    # Apply template sets channels 1-4 as it is written; the channel's folder,
     # read again on opening, shows the new function.
     event("back")
     tap("4 Outputs")
     pump(3)
-    tap("Wing type")
+    tap("Apply template")
     event("next")
     event("enter")
     pump(2)
     got = sitl.mav.param("SERVO1_FUNCTION")
-    check("Wing type sets the outputs as it is written", got == 77 and "Flying wing" in ui.screen(app).split("|"), got)
+    check("Apply template sets the outputs as it is written", got == 77 and "Flying wing" in ui.screen(app).split("|"), got)
     tap("Channel 1")
     pump(3)
     shown = ui.screen(app).split("|")
     check("the channel shows its new function", "Elevon L" in shown, shown)
     event("back")
-    tap("Wing type")
+    tap("Apply template")
     event("prev")
     event("enter")
     pump(2)
